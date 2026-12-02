@@ -1,0 +1,41 @@
+# AzDO vars-file (name/value list format), reused as-is by GitHub Actions.
+# Values are fictitious: this is a test repository. Secrets NEVER go here.
+variables:
+  - name: appVarGroup
+    value: "0000-sampleapi-qa"
+  - name: dotnetSdkVersion
+    value: '10.0.x'
+  - name: buildConfiguration
+    value: 'Release'
+  - name: pipelineArtifactName
+    value: 'drop'
+  - name: sonar.projectKey
+    value: 'Demo_0000_SampleApi'
+  - name: veracodeSandboxName
+    value: '0000_SampleApi_QA'
+  - name: iisEnvironmentName
+    value: 'QA'
+  - name: iisSiteName
+    value: 'SampleApi-Qa'
+  - name: iisAppPoolName
+    value: 'SampleApi-Qa'
+  - name: iisPhysicalPath
+    value: 'D:\Sites\Qa\SampleApi'
+  - name: iisBackupFolder
+    value: 'D:\Backup\Qa\SampleApi'
+  - name: iisBackupRetentionDays
+    value: 10
+  - name: iisFoldersToPreserve
+    value: 'Logs,Uploads'
+  - name: iisSiteUrl
+    value: 'https://sampleapi-qa.example.com/swagger/index.html'
+  - name: ASPNETCORE_ENVIRONMENT
+    value: 'Staging'
+  - name: rollbackNotifyUsers
+    value: ''
+  - name: webAppName
+    value: app-14441-api-qa
+  - name: resourceGroup
+    value: rg-14441-devsecops
+  - name: appUrl
+    value: https://app-14441-api-qa.azurewebsites.net/version
