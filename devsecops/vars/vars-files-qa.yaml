@@ -1,6 +1,7 @@
 # AzDO vars-file (name/value list format), reused as-is by GitHub Actions.
 # Values are fictitious: this is a test repository. Secrets NEVER go here.
 variables:
+  - group: 0000-shared-library-qa   # TEST 5: must fail, groups do not exist in GitHub
   - name: appVarGroup
     value: "0000-sampleapi-qa"
   - name: dotnetSdkVersion
