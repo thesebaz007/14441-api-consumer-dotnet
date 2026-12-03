@@ -1,0 +1,21 @@
+# LEGACY Azure DevOps pipeline, kept only as reference during the migration.
+# GitHub Actions (.github/workflows/deployment.yml) is the source of truth now.
+trigger: none
+pr: none
+
+resources:
+  repositories:
+    - repository: templates
+      type: git
+      name: DevSecOps/devsecops-templates   # illustrative
+
+variables:
+  - template: vars/vars-files-dev.yaml
+
+extends:
+  template: pipelines/dotnet-iis-orchestrator.yml@templates
+  parameters:
+    varsFiles:
+      dev: devsecops/vars/vars-files-dev.yaml
+      qa: devsecops/vars/vars-files-qa.yaml
+      prod: devsecops/vars/vars-files-prod.yaml

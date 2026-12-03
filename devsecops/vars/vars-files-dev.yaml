@@ -1,0 +1,64 @@
+# AzDO vars-file (map format), reused as-is by GitHub Actions through actions/load-vars.
+# Values are fictitious: this is a test repository. Secrets NEVER go here.
+variables:
+  appVarGroup: "0000-sampleapi-dev"
+  # -- .NET BUILD -------------------------------------------------------------
+  dotnetSdkVersion: '10.0.x'
+  buildConfiguration: 'Release'
+  restoreSolution: 'SampleApi.sln'
+  publishProjects: 'SampleApi/SampleApi.csproj'
+  projectName: 'SampleApi'
+  targetFramework: 'net10.0'
+
+  # -- TESTS ------------------------------------------------------------------
+  testProjects: '**/*[Tt]est*/*.csproj'
+  testResultsDir: '$(System.DefaultWorkingDirectory)/TestResults'
+  coverageThreshold: '0'          # 0 = disabled
+  skipUnitTests: 'false'
+
+  # -- NUGET ------------------------------------------------------------------
+  nugetConfigPath: 'nuget.config'
+
+  # -- ARTIFACT ---------------------------------------------------------------
+  pipelineArtifactName: 'drop'
+
+  # -- SONARQUBE --------------------------------------------------------------
+  sonarServiceConnection: 'SonarQube'
+  sonarProjectKey: 'Demo_0000_SampleApi'
+  sonarProjectName: 'Demo_0000_SampleApi'
+  sonarExclusions: ''
+  sonarCoverageExclusions: ''
+
+  # -- VERACODE ---------------------------------------------------------------
+  veracodeServiceConnection: 'Veracode'
+  veracodeApplicationName: '0000_SampleApi'
+  veracodeSandboxName: '0000_SampleApi_DEV'
+  linuxPoolName: 'Auto-Scaling-Agents-Linux'
+
+  # -- JFROG ARTIFACTORY ------------------------------------------------------
+  artifactoryServiceConnection: 'Artifactory-ServiceConnection'
+  artifactoryTargetRepo: 'demo-repo-snapshots'
+  artifactoryTargetBasePath: 'demo-team/sampleapi'
+
+  # -- IIS DEPLOY -------------------------------------------------------------
+  iisEnvironmentName: 'DEV'
+  iisSiteName: 'SampleApi-Dev'
+  iisAppPoolName: 'SampleApi-Dev'
+  iisAppName: ''
+  iisPhysicalPath: 'D:\Sites\Dev\SampleApi'
+  iisBackupFolder: 'D:\Backup\Dev\SampleApi'
+  iisBackupRetentionDays: '5'
+  iisFoldersToPreserve: 'Logs,Uploads'
+  iisSiteUrl: 'https://sampleapi-dev.example.com/swagger/index.html'
+
+  # -- WEB.CONFIG TOKEN REPLACEMENT -------------------------------------------
+  iisWebConfigPath: 'D:\Sites\Dev\SampleApi'
+  ASPNETCORE_ENVIRONMENT: 'Development'
+
+  # -- ROLLBACK ---------------------------------------------------------------
+  rollbackNotifyUsers: ''
+
+  # -- APP SERVICE (phase 2 target; takes precedence over IIS) --------------
+  webAppName: 'app-14441-api-dev'
+  resourceGroup: 'rg-14441-devsecops'
+  appUrl: 'https://app-14441-api-dev.azurewebsites.net/version'

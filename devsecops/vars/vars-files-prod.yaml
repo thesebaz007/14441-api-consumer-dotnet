@@ -1,0 +1,28 @@
+# AzDO vars-file (map format), reused as-is by GitHub Actions.
+# Values are fictitious: this is a test repository. Secrets NEVER go here.
+# Parser failure test: on a separate branch add `- group: <library>` (list format) and the
+# deploy fails with a clear ::error (see docs/consumer-guide.md in the templates repo).
+variables:
+  appVarGroup: "0000-sampleapi-prod"
+  dotnetSdkVersion: '10.0.x'
+  buildConfiguration: 'Release'
+  pipelineArtifactName: 'drop'
+  sonarProjectKey: 'Demo_0000_SampleApi'
+  veracodeSandboxName: '0000_SampleApi_PROD'
+  iisEnvironmentName: 'PROD'
+  iisSiteName: 'SampleApi'
+  iisAppPoolName: 'SampleApi'
+  iisAppName: ''
+  iisPhysicalPath: 'D:\Sites\Prod\SampleApi'
+  iisBackupFolder: 'D:\Backup\Prod\SampleApi'
+  iisBackupRetentionDays: '15'
+  iisFoldersToPreserve: 'Logs,Uploads'
+  iisSiteUrl: 'https://sampleapi.example.com/swagger/index.html'
+  iisWebConfigPath: 'D:\Sites\Prod\SampleApi'
+  ASPNETCORE_ENVIRONMENT: 'Production'
+  rollbackNotifyUsers: ''
+
+  # -- APP SERVICE (phase 2 target; takes precedence over IIS) --------------
+  webAppName: 'app-14441-api-prod'
+  resourceGroup: 'rg-14441-devsecops'
+  appUrl: 'https://app-14441-api-prod.azurewebsites.net/version'
