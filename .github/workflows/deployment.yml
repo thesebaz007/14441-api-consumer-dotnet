@@ -33,7 +33,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    uses: thesebaz007/14441-devsecops-templates/.github/workflows/deployment.yml@fix/gitversion-pr-branch
+    uses: thesebaz007/14441-devsecops-templates/.github/workflows/deployment.yml@main
     with:
       stack: dotnet
       working-directory: src
